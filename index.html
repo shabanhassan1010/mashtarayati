@@ -188,7 +188,7 @@ svg{flex:none}
       <div class="seg" id="seg"><button data-s="all" class="on" data-i18n="all"></button><button data-s="todo" data-i18n="todo"></button><button data-s="done" data-i18n="done"></button></div>
       <select class="sort" id="sort">
         <option value="order" data-i18n="sortOrder"></option><option value="imp" data-i18n="sortImp"></option><option value="todoFirst" data-i18n="sortTodo"></option>
-        <option value="price" data-i18n="sortPrice"></option><option value="name" data-i18n="sortName"></option>
+        <option value="date" data-i18n="sortDate"></option><option value="price" data-i18n="sortPrice"></option><option value="name" data-i18n="sortName"></option>
       </select>
     </div>
   </div>
@@ -443,6 +443,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
     <label><span data-i18n="fList"></span><select id="fList"></select></label>
   </div>
   <datalist id="cats"></datalist>
+  <label><span data-i18n="fDate"></span><input id="fDate" type="date"></label>
   <label class="sw"><span data-i18n="fImp"></span><input type="checkbox" id="fImp"></label>
   <label><span data-i18n="fNote"></span><textarea id="fNote" data-i18n-ph="notePh"></textarea></label>
   <p class="when" id="fWhen"></p>
@@ -510,7 +511,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
       emptyTitle: 'القائمة فاضية', emptyText: 'اكتب أي حاجة فوق في الإضافة السريعة، أو رجّع نسخة احتياطية.', addItem: '+ أضف بند', importBk: 'استيراد نسخة',
       noMatch: 'مفيش بنود بالشكل ده', itemsN: '{0} بند', added: 'اتضاف {0}', deleted: 'اتمسح {0}', undo: 'تراجع',
       newItem: 'بند جديد', editItem: 'تعديل البند', fName: 'اسم البند', fQty: 'العدد', fTotal: 'السعر الإجمالي', fUnit: 'سعر القطعة',
-      pTotal: 'إجمالي', pUnit: 'للقطعة', pricePh: 'لسه مش معروف', fCat: 'القسم', catPh: 'لبس، المكتب…', fList: 'القائمة',
+      pTotal: 'إجمالي', pUnit: 'للقطعة', pricePh: 'لسه مش معروف', fCat: 'القسم', catPh: 'لبس، المكتب…', fList: 'القائمة', fDate: 'التاريخ', sortDate: 'الأحدث الأول',
       fImp: 'مهم / أولوية', fNote: 'ملاحظات', notePh: 'المقاس، اللون، المحل…', boughtOn: 'اتشرى يوم {0}',
       save: 'حفظ', duplicate: 'نسخة', dupDone: 'اتعمل نسخة من {0}', movedOne: 'اتنقل لـ {0}',
       shareCopied: 'القائمة اتنسخت، ابعتها في أي شات', copyFail: 'مقدرتش أنسخ', total: 'الإجمالي',
@@ -532,7 +533,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
       backup: 'نسخة احتياطية', saveFile: 'حفظ ملف', copyCode: 'نسخ كود', importFile: 'استيراد ملف', pasteCode: 'لصق كود', pastePh: 'الصق الكود هنا', importBtn: 'استيراد',
       bkHint: 'البيانات محفوظة على الجهاز ده بس. النسخة فيها كل القوائم والأقساط، وتقدر تنقلها لموبايل تاني.', lastBk: 'آخر نسخة: {0}', noBk: 'لسه مخدتش نسخة',
       installTitle: 'يبقى زي الأبلكيشن', installText: 'افتح الصفحة في Safari ← زرار المشاركة ← Add to Home Screen. هتلاقي أيقونة على الشاشة، وتفتح من غير شريط المتصفح وتشتغل حتى من غير نت.',
-      danger: 'منطقة الخطر', wipe: 'امسح كل البيانات من الجهاز ده', wipeSure: 'متأكد؟ اضغط تاني للمسح', wiped: 'اتمسحت كل البيانات', version: 'مشترياتي · الإصدار ٤',
+      danger: 'منطقة الخطر', wipe: 'امسح كل البيانات من الجهاز ده', wipeSure: 'متأكد؟ اضغط تاني للمسح', wiped: 'اتمسحت كل البيانات', version: 'مشترياتي · الإصدار ٥',
       newListPh: 'قائمة جديدة… مثلاً: رمضان', listCreated: 'اتعملت قائمة {0}', listDeleted: 'اتمسحت قائمة {0}', open: 'فتح', opened: 'مفتوحة',
       catsHint: 'غيّر اسم أي قسم أو امسحه. المسح بيسيب البنود زي ما هي من غير قسم.', noCats: 'لسه مفيش أقسام في القائمة دي', catDeleted: 'اتمسح قسم {0}', catPrompt: 'اسم القسم الجديد',
       bulkDeleted: 'اتمسح {0} بند', moved: 'اتنقل {0} بند', unchecked: 'اتشالت العلامات',
@@ -552,7 +553,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
       emptyTitle: 'This list is empty', emptyText: 'Type anything in quick add above, or restore a backup.', addItem: '+ Add item', importBk: 'Import backup',
       noMatch: 'No matching items', itemsN: '{0} items', added: 'Added {0}', deleted: 'Deleted {0}', undo: 'Undo',
       newItem: 'New item', editItem: 'Edit item', fName: 'Name', fQty: 'Qty', fTotal: 'Total price', fUnit: 'Unit price',
-      pTotal: 'Total', pUnit: 'Per unit', pricePh: 'Not known yet', fCat: 'Category', catPh: 'Clothes, Office…', fList: 'List',
+      pTotal: 'Total', pUnit: 'Per unit', pricePh: 'Not known yet', fCat: 'Category', catPh: 'Clothes, Office…', fList: 'List', fDate: 'Date', sortDate: 'Newest first',
       fImp: 'Important', fNote: 'Notes', notePh: 'Size, color, store…', boughtOn: 'Bought on {0}',
       save: 'Save', duplicate: 'Duplicate', dupDone: 'Duplicated {0}', movedOne: 'Moved to {0}',
       shareCopied: 'List copied — paste it in any chat', copyFail: "Couldn't copy", total: 'Total',
@@ -574,7 +575,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
       backup: 'Backup', saveFile: 'Save file', copyCode: 'Copy code', importFile: 'Import file', pasteCode: 'Paste code', pastePh: 'Paste the code here', importBtn: 'Import',
       bkHint: 'Your data lives on this device only. A backup holds all lists and installments, and moves them to another phone.', lastBk: 'Last: {0}', noBk: 'No backup yet',
       installTitle: 'Use it like an app', installText: 'Open the page in Safari → Share → Add to Home Screen. You get an icon that opens full screen and works offline.',
-      danger: 'Danger zone', wipe: 'Erase all data on this device', wipeSure: 'Sure? Tap again to erase', wiped: 'All data erased', version: 'My Shopping · v4',
+      danger: 'Danger zone', wipe: 'Erase all data on this device', wipeSure: 'Sure? Tap again to erase', wiped: 'All data erased', version: 'My Shopping · v5',
       newListPh: 'New list… e.g. Groceries', listCreated: 'Created {0}', listDeleted: 'Deleted {0}', open: 'Open', opened: 'Open now',
       catsHint: 'Rename or delete any category. Deleting keeps the items, uncategorized.', noCats: 'No categories in this list yet', catDeleted: 'Deleted category {0}', catPrompt: 'New category name',
       bulkDeleted: 'Deleted {0} items', moved: 'Moved {0} items', unchecked: 'All items unchecked',
@@ -604,6 +605,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
   const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); };
   const dayName = s => parseDay(s).toLocaleDateString(loc(), { day: 'numeric', month: 'long' });
   const fullDate = s => parseDay(s).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+  const shortDate = s => parseDay(s).toLocaleDateString(loc(), { day: 'numeric', month: 'short' });
   const monthName = ym => parseDay(ym + '-01').toLocaleDateString(loc(), { month: 'short' });
   const COLORS = ['#2563eb', '#059669', '#d97706', '#db2777', '#0891b2', '#7c3aed', '#dc2626', '#65a30d'];
   const sum = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
@@ -678,7 +680,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
   function itemCard(x) {
     const unit = x.price != null && (x.qty || 1) > 1 ? `<small>${t('each', fmt(x.price / x.qty))}</small>` : '';
     const grouped = S.settings.group && cat === 'all' && sort === 'order';
-    const tags = (x.cat && !grouped && cat === 'all' ? `<span class="tag">${esc(x.cat)}</span>` : '') + t('pcs', fmt(x.qty || 1)) + (x.note ? ' · ' + esc(x.note) : '');
+    const tags = (x.cat && !grouped && cat === 'all' ? `<span class="tag">${esc(x.cat)}</span>` : '') + t('pcs', fmt(x.qty || 1)) + (x.date ? ' · ' + esc(shortDate(x.date)) : '') + (x.note ? ' · ' + esc(x.note) : '');
     return `<div class="icard ${x.done ? 'done' : ''} ${sel.has(x.id) ? 'sel' : ''}" data-id="${esc(x.id)}">
       <button class="ck" aria-label="${esc(t('done'))}">${CHECK}</button>
       ${x.imp ? `<span class="imp">${t('important')}</span>` : ''}
@@ -721,6 +723,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
       (cat === 'all' || x.cat === cat) &&
       (stat === 'all' || (stat === 'done') === !!x.done) &&
       (!q || (x.name + ' ' + (x.note || '') + ' ' + (x.cat || '')).toLowerCase().includes(q.toLowerCase())));
+    if (sort === 'date') shown = [...shown].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     if (sort === 'price') shown = [...shown].sort((a, b) => (b.price || 0) - (a.price || 0));
     if (sort === 'name') shown = [...shown].sort((a, b) => a.name.localeCompare(b.name, lang));
     if (sort === 'todoFirst') shown = [...shown].sort((a, b) => a.done - b.done);
@@ -755,7 +758,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
     const text = $('quickIn').value.trim(); if (!text) return;
     const m = text.match(/^(.*?)\s+([٠-٩0-9][٠-٩0-9,٬.٫]*)$/);
     const name = m ? m[1].trim() : text, price = m ? toNum(m[2]) : null;
-    L().items.push({ id: uid(), name, qty: 1, price, cat: cat === 'all' ? '' : cat, note: '', imp: false, done: false, boughtAt: null });
+    L().items.push({ id: uid(), name, qty: 1, price, cat: cat === 'all' ? '' : cat, note: '', imp: false, done: false, boughtAt: null, date: today() });
     $('quickIn').value = ''; changed(); toast(t('added', name));
   });
 
@@ -770,10 +773,11 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
   });
   function openEdit(id) {
     editId = id;
-    const x = L().items.find(i => i.id === id) || { name: '', qty: 1, price: null, cat: cat === 'all' ? '' : cat, note: '', imp: false };
+    const x = L().items.find(i => i.id === id) || { name: '', qty: 1, price: null, cat: cat === 'all' ? '' : cat, note: '', imp: false, date: today() };
     $('eTitle').textContent = id ? t('editItem') : t('newItem');
     $('fName').value = x.name; $('fQty').value = x.qty || 1;
     $('fPrice').value = x.price ?? ''; $('fCat').value = x.cat || ''; $('fNote').value = x.note || ''; $('fImp').checked = !!x.imp;
+    $('fDate').value = x.date || '';
     $('fList').innerHTML = S.lists.map(l => `<option value="${esc(l.id)}" ${l.id === S.cur ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
     setPmode('total');
     $('fWhen').textContent = x.done && x.boughtAt ? t('boughtOn', fullDate(x.boughtAt)) : '';
@@ -785,7 +789,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
     const qty = Math.max(1, Math.round(toNum($('fQty').value) || 1));
     let price = toNum($('fPrice').value);
     if (price != null && pmode === 'unit') price = price * qty; // we always store the total
-    return { name: $('fName').value.trim(), qty, price, cat: $('fCat').value.trim(), note: $('fNote').value.trim(), imp: $('fImp').checked };
+    return { name: $('fName').value.trim(), qty, price, cat: $('fCat').value.trim(), note: $('fNote').value.trim(), imp: $('fImp').checked, date: $('fDate').value || null };
   }
   $('edit').addEventListener('submit', e => {
     e.preventDefault();
@@ -1124,7 +1128,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
     const added = lists.map(l => ({ id: uid(), name: String(l.name || t('listFallback')), budget: toNum(l.budget),
       items: (Array.isArray(l.items) ? l.items : []).filter(x => x && x.name).map(x => ({
         id: uid(), name: String(x.name), qty: Math.max(1, Math.round(toNum(x.qty) || 1)), price: toNum(x.price),
-        cat: String(x.cat || ''), note: String(x.note || ''), imp: !!x.imp, done: !!x.done, boughtAt: x.boughtAt || null })) }));
+        cat: String(x.cat || ''), note: String(x.note || ''), imp: !!x.imp, done: !!x.done, boughtAt: x.boughtAt || null, date: x.date || null })) }));
     const inst = (Array.isArray(d?.inst) ? d.inst : []).filter(x => x && x.name && x.amount && x.months && x.start).map(x => ({
       id: uid(), name: String(x.name), amount: toNum(x.amount), months: Math.round(toNum(x.months)), start: String(x.start).slice(0, 7),
       day: Math.round(toNum(x.day) || 1), payments: (Array.isArray(x.payments) ? x.payments : []).map(String) }));

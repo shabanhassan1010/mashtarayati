@@ -1,7 +1,7 @@
 // Service worker: lets the app open with no internet.
 // The page itself is fetched from the network first (so updates arrive),
 // and falls back to the saved copy when offline.
-const CACHE = 'mashtarayati-v4';
+const CACHE = 'mashtarayati-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
